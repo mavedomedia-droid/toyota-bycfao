@@ -10,7 +10,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Thank you – Toyota by CFAO</title>
+<title>Your oil enquiry – Toyota by CFAO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
 <style>
@@ -28,7 +28,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   body { font-family:'Inter',sans-serif; background:var(--white); color:var(--text);
     line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
 
-  /* NAV (mirrors landing) */
   nav { display:flex; align-items:center; justify-content:space-between; padding:0 48px; height:66px;
     background:rgba(255,255,255,0.96); backdrop-filter:blur(12px); border-bottom:1px solid var(--border);
     position:sticky; top:0; z-index:100; }
@@ -49,7 +48,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .mobile-menu a:last-child { border-bottom:none; }
   .mobile-menu .mob-cta { margin-top:8px; background:var(--red); color:#fff; padding:12px 20px; border-radius:9px; text-align:center; font-weight:600; border-bottom:none; }
 
-  /* HERO (mirrors landing) */
   .hero-wrap { position:relative; background:var(--ink); overflow:hidden; padding:76px 24px; border-bottom:1px solid #26272B; }
   .hero-prado { position:absolute; left:-3%; bottom:0; width:min(660px,52%); z-index:0; pointer-events:none; user-select:none;
     opacity:0.85; filter:drop-shadow(0 30px 40px rgba(0,0,0,0.6)); }
@@ -86,29 +84,32 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .ty-card h3 { font-size:20px; font-weight:800; color:var(--text); margin-bottom:8px; line-height:1.3; letter-spacing:-0.01em; }
   .ty-card .card-sub { font-size:14px; color:var(--muted); margin-bottom:22px; line-height:1.6; }
 
-  .actions { display:flex; flex-direction:column; gap:12px; margin-bottom:20px; }
-  .btn { display:flex; align-items:center; justify-content:center; gap:10px; padding:14px 20px; border-radius:12px;
-    font:600 16px 'Inter',sans-serif; text-decoration:none; transition:background .2s, transform .1s, border-color .2s; width:100%; border:none; cursor:pointer; }
-  .btn-wa { background:var(--wa); color:#fff; }
-  .btn-wa:hover { background:var(--wa-dark); transform:translateY(-1px); }
-  .btn-wa svg { width:22px; height:22px; fill:#fff; }
-  .btn-call { background:transparent; color:var(--ink); border:1.5px solid #D5D7DB; }
-  .btn-call:hover { background:var(--bg-light); border-color:var(--ink); }
-  .btn-call svg { width:20px; height:20px; stroke:var(--ink); }
+  .options { display:flex; flex-direction:column; gap:14px; margin-bottom:20px; }
 
-  .callnote { font-size:12px; color:var(--muted); text-align:center; margin-bottom:18px; line-height:1.5; }
+  /* Recommended online button */
+  .btn-online { display:flex; align-items:center; justify-content:center; gap:10px; padding:18px 20px; border-radius:12px;
+    font:600 16px 'Inter',sans-serif; text-decoration:none; transition:background .2s, transform .1s; width:100%; border:none; cursor:pointer;
+    background:var(--red); color:#fff; position:relative; }
+  .btn-online:hover { background:var(--red-dark); transform:translateY(-1px); }
+  .btn-online svg { flex-shrink:0; }
+  .recommend-badge { position:absolute; top:-10px; right:-6px; background:var(--wa); color:#fff; font-size:11px; font-weight:700;
+    padding:3px 10px; border-radius:100px; letter-spacing:0.3px; box-shadow:0 2px 6px rgba(0,0,0,0.15); }
+  .btn-wa { display:flex; align-items:center; justify-content:center; gap:10px; padding:16px 20px; border-radius:12px;
+    font:600 16px 'Inter',sans-serif; text-decoration:none; transition:background .2s, transform .1s; width:100%; border:none; cursor:pointer;
+    background:transparent; color:var(--ink); border:1.5px solid #D5D7DB; }
+  .btn-wa:hover { background:var(--bg-light); border-color:var(--ink); }
+  .btn-wa svg { width:22px; height:22px; fill:#25D366; }
+
   .contact-info { background:var(--bg-light); border-radius:12px; padding:16px; margin-bottom:14px;
     font-size:13px; color:var(--muted); line-height:1.65; text-align:left; }
   .contact-info strong { color:var(--text); }
   .secondary-link { font-size:14px; color:var(--red); text-decoration:none; font-weight:600; }
   .secondary-link:hover { text-decoration:underline; }
 
-  /* TRUST BAR */
   .trust-bar { border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:16px 48px;
     display:flex; justify-content:center; gap:40px; font-size:14px; font-weight:500; color:var(--text); flex-wrap:wrap; background:var(--white); }
   .trust-bar span { display:inline-flex; align-items:center; gap:8px; }
 
-  /* WHILE YOU WAIT */
   .section-sm { padding:56px 48px; max-width:1160px; margin:0 auto; }
   .eyebrow { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--red); margin-bottom:10px; }
   .s-title { font-size:26px; font-weight:800; color:var(--text); margin-bottom:6px; line-height:1.2; letter-spacing:-0.01em; }
@@ -153,27 +154,27 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <nav>
   <a href="/" class="brand">
-    <img src="../logo.png" alt="Toyota by CFAO" height="34">
+    <img src="https://toyota-cfao.netlify.app/logo.png" alt="Toyota by CFAO" height="34">
     <span>Toyota by CFAO</span>
   </a>
   <ul class="nav-links">
     <li><a href="/">Home</a></li>
     <li><a href="/#services">Services</a></li>
-    <li><a href="/#quiz-area">Enquiry</a></li>
+    <li><a href="/form/oil">Order Oil</a></li>
   </ul>
-  <a href="/#quiz-area" class="nav-cta">Start New Enquiry</a>
+  <a href="/form/oil" class="nav-cta">Order Oil Again</a>
   <button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
 </nav>
 <div class="mobile-menu" id="mobile-menu">
   <a href="/">Home</a>
   <a href="/#services">Services</a>
-  <a href="/#quiz-area">Enquiry</a>
-  <a href="/#quiz-area" class="mob-cta">Start New Enquiry</a>
+  <a href="/form/oil">Order Oil</a>
+  <a href="/form/oil" class="mob-cta">Order Oil Again</a>
 </div>
 
 <div class="hero-wrap">
   <div class="hero-prado-shadow"></div>
-  <img class="hero-prado" src="../prado.png" alt="Toyota Land Cruiser Prado" onerror="this.style.display='none'">
+  <img class="hero-prado" src="https://toyota-cfao.netlify.app/prado.png" alt="Toyota Land Cruiser Prado" onerror="this.style.display='none'">
   <div class="hero-scrim"></div>
   <div class="hero-inner">
     <div class="ty-left">
@@ -182,31 +183,33 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <p class="sub" id="message">Thanks for your enquiry. Our team will be in touch shortly.</p>
       <div class="next-steps">
         <div class="ns-title">What happens next</div>
-        <div class="ns-step"><div class="ns-num">1</div><div class="ns-body">Our assistant will <b>call you shortly</b> to confirm your enquiry.</div></div>
-        <div class="ns-step"><div class="ns-num">2</div><div class="ns-body"><b>Please pick up</b> when you see the call. It lets us verify your request and connect you to the right person.</div></div>
-        <div class="ns-step"><div class="ns-num">3</div><div class="ns-body">We'll match you with a <b>Toyota by CFAO expert</b> to handle everything from there.</div></div>
+        <div class="ns-step"><div class="ns-num">1</div><div class="ns-body">We’ve received your request for <b id="orderSummary">genuine Toyota motor oil</b>.</div></div>
+        <div class="ns-step"><div class="ns-num">2</div><div class="ns-body">For the <b>fastest and most secure</b> experience, complete your purchase online. You’ll be redirected to our official shop to finalise your order.</div></div>
+        <div class="ns-step"><div class="ns-num">3</div><div class="ns-body">Prefer to chat? A Toyota by CFAO agent is available on <b>WhatsApp</b> to help with your order and delivery.</div></div>
       </div>
     </div>
 
     <div class="ty-card">
       <div class="check"><svg viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <h3>Prefer to reach us now?</h3>
-      <p class="card-sub">Message us on WhatsApp and a Toyota by CFAO agent will pick things up right away.</p>
-      <div class="actions">
-        <a href="#" id="wa-link" class="btn btn-wa" target="_blank" rel="noopener">
+      <h3>Complete your purchase</h3>
+      <p class="card-sub" id="cardMessage">Your order for genuine Toyota motor oil is being processed. Choose how you’d like to proceed.</p>
+      <div class="options">
+        <!-- Online purchase – recommended -->
+        <a href="#" id="online-link" class="btn-online" target="_blank" rel="noopener">
+          <span class="recommend-badge">FAST &amp; SECURE</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          Complete Purchase Online
+        </a>
+        <!-- WhatsApp – secondary -->
+        <a href="#" id="wa-link" class="btn-wa" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
           Chat on WhatsApp
         </a>
-        <a href="#" id="call-link" class="btn btn-call" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          Ask for a call instead
-        </a>
       </div>
-      <p class="callnote">We'll call from a Toyota by CFAO number, usually within minutes during opening hours.</p>
       <div class="contact-info">
         <strong>Toyota by CFAO Nigeria</strong><br>
         Lagos (VI, Amuwo Odofin, Kofo Abayomi), Abuja, Port Harcourt, Ladipo Parts Store<br>
-        Mon-Fri 8am-5pm · Sat 9am-2pm (Lagos) · Abuja &amp; PH Mon-Fri 8am-5pm
+        Mon‑Fri 8am‑5pm · Sat 9am‑2pm (Lagos) · Abuja &amp; PH Mon‑Fri 8am‑5pm
       </div>
       <a href="https://toyotabycfao.ng" target="_blank" rel="noopener" class="secondary-link">Visit toyotabycfao.ng &rarr;</a>
     </div>
@@ -217,13 +220,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <span>120+ years in Nigeria</span>
   <span>Backed by Toyota Tsusho Group</span>
   <span>6 Nationwide Dealerships</span>
-  <span>3yr / 100,000km Warranty</span>
+  <span>Free Delivery Nationwide</span>
 </div>
 
 <div class="section-sm bg-light">
   <div class="eyebrow">While you wait</div>
   <h2 class="s-title">Explore more from Toyota by CFAO</h2>
-  <p class="s-sub">Your enquiry is in. Here's what else we can help with.</p>
+  <p class="s-sub">Your oil order is in. Here's what else we can help with.</p>
   <div class="grid-4">
     <a href="/form/buy-a-car" class="service-card">
       <div class="card-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M5 17H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1l3-3h8l3 3h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="17" r="2" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="17" r="2" stroke="currentColor" stroke-width="1.5"/></svg></div>
@@ -232,7 +235,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </a>
     <a href="/form/service" class="service-card">
       <div class="card-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <h3>Book a Service</h3><p>Factory-trained technicians.</p>
+      <h3>Book a Service</h3><p>Factory‑trained technicians.</p>
       <div class="card-arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     </a>
     <a href="/form/parts" class="service-card">
@@ -249,37 +252,41 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 
 <footer>
-  <img src="../logo.png" alt="Toyota by CFAO" height="30">
+  <img src="https://toyota-cfao.netlify.app/logo.png" alt="Toyota by CFAO" height="30">
   <div>&copy; <span id="footer-year"></span> Toyota by CFAO. All rights reserved.</div>
 </footer>
 
 <script>
-  // ⚙️ CONFIG – Replace with your real WhatsApp number (international format, no +)
+  // ⚙️ CONFIG – WhatsApp number (no +)
   var WHATSAPP_NUMBER = "2347074711946";
+  var SHOP_URL = 'https://toyotabycfaoparts.ng/shop/?jsf=jet-engine:prodgrid&tax=product_cat:482';
 
-  // ── Read URL parameters ──
+  // Read URL parameters
   var params = new URLSearchParams(window.location.search);
-  var type = params.get('type') || 'service';
   var firstName = (params.get('firstName') || '').replace(/[<>]/g,'').trim().slice(0,40);
+  var oilGrade = (params.get('oilGrade') || '').replace(/[<>]/g,'').trim();
+  var isBundle = params.get('isBundle') === 'true';
 
-  var messages = {
-    'car-sale': { title: 'buy a new car', wa: 'Hi, I’m interested in buying a new Toyota. I just submitted an enquiry on your website.' },
-    'service': { title: 'vehicle service', wa: 'Hi, I’ve submitted a service or general enquiry regarding my Toyota. Please assist.' },
-    'parts': { title: 'genuine parts', wa: 'Hi, I need genuine Toyota parts. I just submitted an enquiry.' },
-    'oil': { title: 'engine oil & fluids', wa: 'Hi, I’d like to purchase Toyota engine oil. I just submitted an enquiry.' },
-    'callback': { title: 'a callback', wa: 'Hi, I requested a callback regarding my Toyota enquiry.' }
-  };
-  var m = messages[type] || messages['service'];
+  var productName = isBundle ? 'Service Bundle (6L oil + filter + gasket)' : (oilGrade || 'genuine Toyota motor oil');
 
+  // Personalise
   if (firstName) {
     document.getElementById('greeting').textContent = 'Thank you, ' + firstName + '!';
-    document.getElementById('message').textContent = 'Thanks for your enquiry to get ' + m.title + ', ' + firstName + '. Our team will be in touch shortly.';
+    document.getElementById('message').textContent = 'Your request for ' + productName + ' has been received, ' + firstName + '. How would you like to complete your purchase?';
+    document.getElementById('cardMessage').textContent = 'Your order for ' + productName + ' is being processed. For the fastest and most secure experience, we recommend completing your purchase online.';
   } else {
-    document.getElementById('message').textContent = 'Thanks for your enquiry to get ' + m.title + '. Our team will be in touch shortly.';
+    document.getElementById('message').textContent = 'Your request for ' + productName + ' has been received. How would you like to complete your purchase?';
+    document.getElementById('cardMessage').textContent = 'Your order for ' + productName + ' is being processed. For the fastest and most secure experience, we recommend completing your purchase online.';
   }
+  document.getElementById('orderSummary').textContent = productName;
 
-  document.getElementById('wa-link').href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(m.wa);
-  document.getElementById('call-link').href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(m.wa.replace('assist','call me back'));
+  // Online purchase link
+  document.getElementById('online-link').href = SHOP_URL;
+
+  // WhatsApp message
+  var waMsg = 'Hi, I just submitted an oil enquiry for ' + productName + '. Please assist with my purchase.';
+  if (firstName) waMsg = 'Hi, I’m ' + firstName + '. I just submitted an oil enquiry for ' + productName + '. Please assist with my purchase.';
+  document.getElementById('wa-link').href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(waMsg);
 
   function toggleMenu(){ document.getElementById('mobile-menu').classList.toggle('open'); }
   document.getElementById('footer-year').textContent = new Date().getFullYear();
