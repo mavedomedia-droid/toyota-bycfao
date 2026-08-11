@@ -176,7 +176,7 @@
         .back-btn:hover { color:var(--text); }
 
         /* Segmented year buttons */
-        .seg-row { display:grid; grid-template-columns: repeat(4, 1fr); gap:5px; margin-bottom:14px; }
+        .seg-row { display:grid; grid-template-columns: repeat(3, 1fr); gap:5px; margin-bottom:14px; }
         .seg {
             border:1.5px solid var(--border); border-radius:8px; padding:10px 4px; text-align:center;
             font:600 0.8125rem 'Inter',sans-serif; cursor:pointer; background:#FAFAFB; color:var(--text);
@@ -185,6 +185,23 @@
         .seg:hover { border-color:var(--red); }
         .seg.selected { border-color:var(--red); background:rgba(235,10,30,0.05); color:var(--red);
             box-shadow:inset 0 0 0 1px rgba(235,10,30,0.12); }
+        .seg.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+            background: #F0F0F2;
+        }
+        .year-note {
+            background: rgba(235,10,30,0.06);
+            border: 1px solid rgba(235,10,30,0.15);
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 0.75rem;
+            color: var(--red);
+            margin-bottom: 12px;
+            display: none;
+        }
+        .year-note.show { display: block; }
 
         .disqualified-card { text-align:center; padding:10px 4px; }
         .disqualified-icon { width:48px; height:48px; border-radius:12px; background:rgba(235,10,30,0.06);
@@ -407,7 +424,7 @@
             <div class="hero-left">
                 <div class="hero-badge"><b></b> Genuine Parts</div>
                 <h1 class="hero-title">Request genuine <span class="red-toyota">Toyota</span> parts</h1>
-                <p class="hero-sub">Original equipment, factory‑tested, perfect fit.</p>
+                <p class="hero-sub">Original equipment, factory‑tested, perfect fit. We only supply parts for vehicles 2010 and newer.</p>
                 <div class="hero-trust">
                     <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#EB0A1E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Factory quality</span>
                     <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#EB0A1E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Perfect fit</span>
@@ -475,21 +492,22 @@
                     <button class="back-btn" onclick="goTo('screen-1')">&larr; Back</button>
                 </div>
 
-                <!-- Screen 2b: Model + Year range -->
+                <!-- Screen 2b: Model + Year range (mandatory year) -->
                 <div class="quiz-step" id="screen-2b">
                     <div class="step-title">Vehicle details</div>
-                    <div class="step-sub">Enter your model and select the year range so we can match the right part.</div>
+                    <div class="step-sub">Enter your model and select the year range so we can match the right part. We only supply parts for vehicles 2010 and newer.</div>
                     <div class="qinput-group">
                         <label>Model</label>
                         <input type="text" id="p-model" placeholder="e.g. Corolla, Hilux" oninput="setVal('model',this.value)">
                     </div>
                     <div class="qinput-group">
-                        <label>Year range</label>
+                        <label>Year range *</label>
+                        <div class="year-note" id="year-note">Sorry, we only supply parts for vehicles 2010 and newer.</div>
                         <div class="seg-row" id="year-seg">
                             <button type="button" class="seg" onclick="selectYearSeg(this, '2010–2020')">2010–2020</button>
                             <button type="button" class="seg" onclick="selectYearSeg(this, '2020 & newer')">2020 &amp; newer</button>
-                            <button type="button" class="seg" onclick="selectYearSeg(this, 'Before 2010')">Before 2010</button>
-                            <button type="button" class="seg" onclick="selectYearSeg(this, 'Not sure')">Not sure</button>
+                            <button type="button" class="seg disabled" id="before-2010-btn">Before 2010</button>
+                            <!-- "Not sure" removed -->
                         </div>
                     </div>
                     <button class="next-btn" onclick="goTo('screen-3')">Next</button>
@@ -627,7 +645,7 @@
         <div style="display:flex; flex-direction:column; gap:14px; margin-top:24px;">
             <div class="faq-item"><strong>How do I order a genuine Toyota part?</strong><br><span>Use the request form above or visit any of our dealerships.</span></div>
             <div class="faq-item"><strong>Are all parts guaranteed original?</strong><br><span>Absolutely. We supply only OEM Toyota and Lexus parts with full traceability.</span></div>
-            <div class="faq-item"><strong>Can you source parts for older models?</strong><br><span>Yes, we have access to an extensive catalogue and can back-order many components.</span></div>
+            <div class="faq-item"><strong>Can you source parts for older models?</strong><br><span>We only supply parts for vehicles 2010 and newer. For older models, please contact us for advice.</span></div>
             <div class="faq-item"><strong>How long does delivery take?</strong><br><span>Most common parts are in stock. For special orders, we'll give you a clear timeline.</span></div>
         </div>
     </div>
@@ -676,7 +694,7 @@
 
         function selectYearSeg(el, value) {
             var parent = el.parentElement;
-            parent.querySelectorAll('.seg').forEach(function(s){ s.classList.remove('selected'); });
+            parent.querySelectorAll('.seg:not(.disabled)').forEach(function(s){ s.classList.remove('selected'); });
             el.classList.add('selected');
             setVal('yearRange', value);
         }
@@ -731,6 +749,12 @@
             if(!email || !isValidEmail(email)){ showError('email','err-email'); valid=false; }
             if(!phone || !isValidNGPhone(phone)){ showError('phone','err-phone'); valid=false; }
             if(!city){ showError('city','err-city'); valid=false; }
+
+            // Year range is now mandatory
+            if (!vals.yearRange) {
+                alert('Please select a valid year range for your vehicle.');
+                return;
+            }
             if(!valid) return;
 
             // combine model + year range
