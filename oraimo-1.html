@@ -86,7 +86,50 @@
   .offerbox .op{font-size:30px;font-weight:800;color:var(--ink)}
   .offerbox .os{font-size:13px;color:var(--muted);margin-top:4px}
 
-  footer{text-align:center;padding:26px 20px;border-top:1px solid var(--line);font-size:12px;color:var(--faint);margin-top:30px}
+  footer{text-align:center;padding:26px 20px;border-top:1px solid var(--line);font-size:12px;color:var(--faint)}
+
+  /* expressive upgrade */
+  .hero{max-width:none;text-align:center;padding:52px 20px 72px;background:linear-gradient(160deg,#1f2d27 0%,#141d19 100%);color:#eef2f0}
+  .hero h1{color:#ffffff;max-width:640px;margin-left:auto;margin-right:auto}
+  .hero .hero-sub{color:#b7c3bd}
+  .hero .proof .pt{color:#eef2f0}
+  .hero .proof .sep{background:rgba(255,255,255,0.2)}
+  #quiz{scroll-margin-top:72px}
+  .hero .card{color:var(--ink)}
+
+  .trustbar{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 32px;padding:16px 20px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink)}
+  .sec{max-width:900px;margin:0 auto;padding:56px 20px}
+  .sec.alt{background:var(--panel);max-width:none}
+  .sec.alt .sec-inner{max-width:900px;margin:0 auto}
+  .sec-eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--green);margin-bottom:8px;text-align:center}
+  .sec-title{font-size:22px;font-weight:800;text-align:center;margin-bottom:28px;letter-spacing:-.3px}
+  .cardgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:640px){.cardgrid{grid-template-columns:1fr}}
+  .mini{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px 18px}
+  .mini .miniq{font-weight:700;margin-bottom:5px}
+  .mini p{font-size:13.5px;color:var(--muted)}
+  .catgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:520px){.catgrid{grid-template-columns:repeat(2,1fr)}}
+  .cat{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px 10px;text-align:center}
+  .cat svg{width:34px;height:34px;stroke:var(--green);fill:none;stroke-width:1.5;margin-bottom:8px}
+  .cat span{display:block;font-size:13px;font-weight:600}
+  .cta-ghost{display:inline-block;border:1.5px solid var(--green);color:var(--green);padding:11px 22px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none}
+  .cta-ghost:hover{background:var(--green-soft)}
+  .banner{background:var(--ink);color:#fff;text-align:center;padding:16px 20px;font-size:14px;font-weight:600}
+  .banner a{color:#5fe0a0;text-decoration:underline}
+  .faq{max-width:760px;margin:0 auto}
+  .faq .qa{border-bottom:1px solid var(--line);padding:14px 0}
+  .faq .qa b{display:block;font-size:14.5px;margin-bottom:3px}
+  .faq .qa span{font-size:13.5px;color:var(--muted)}
+  .finalcta{text-align:center;padding:60px 20px;background:linear-gradient(160deg,#1f2d27 0%,#141d19 100%);color:#fff}
+  .finalcta h2{font-size:24px;font-weight:800;margin-bottom:18px}
+  .cta-solid{display:inline-block;background:var(--green);color:#fff;padding:14px 28px;border-radius:12px;font-weight:700;text-decoration:none}
+  .cta-solid:hover{background:var(--green-dark)}
+  .tysteps{background:var(--panel);border-radius:12px;padding:14px 16px;text-align:left;margin-top:14px}
+  .tysteps-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:8px}
+  .tystep{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--ink);margin-bottom:7px}
+  .tystep:last-child{margin-bottom:0}
+  .tydot{width:5px;height:5px;border-radius:50%;background:var(--green);margin-top:7px;flex-shrink:0}
 </style>
 </head>
 <body>
@@ -112,7 +155,7 @@
   <h1>Which of these are already in <span class="hl">your home?</span></h1>
   <p class="hero-sub">Tick what you have. We will show you what your home is missing, and what it should really be costing you.</p>
 
-  <div class="card">
+  <div class="card" id="quiz">
     <div class="progress"><div class="progress-fill" id="pf"></div></div>
 
     <!-- STEP 1: have-grid -->
@@ -185,11 +228,74 @@
           <div class="os" id="doneItem"></div>
         </div>
         <a class="btn" id="waBtn" href="#" target="_blank" rel="noopener" style="display:block;text-decoration:none;text-align:center;margin-top:0">Chat on WhatsApp to confirm</a>
-        <p class="hint" style="text-align:center;margin-top:12px">An Oraimo advisor will also reach you shortly. Offer valid while stock lasts.</p>
+        <div class="tysteps">
+          <div class="tysteps-lbl">What happens next</div>
+          <div class="tystep"><span class="tydot"></span>We confirm your offer and stock on WhatsApp</div>
+          <div class="tystep"><span class="tydot"></span>Pay on delivery, anywhere nationwide</div>
+          <div class="tystep"><span class="tydot"></span>1-year genuine Oraimo warranty included</div>
+        </div>
+        <p class="hint" style="text-align:center;margin-top:12px">Offer valid while stock lasts.</p>
       </div>
     </div>
 
   </div>
+</div>
+
+<!-- Trust bar -->
+<div class="trustbar">
+  <span>Africa's No.1 smart brand</span>
+  <span>Pay on delivery</span>
+  <span>1-year genuine warranty</span>
+  <span>Fast nationwide delivery</span>
+</div>
+
+<!-- Why Oraimo -->
+<section class="sec">
+  <div class="sec-eyebrow">Why Oraimo</div>
+  <h2 class="sec-title">Built for the Nigerian home</h2>
+  <div class="cardgrid">
+    <div class="mini"><div class="miniq">Pay on delivery</div><p>Order now, pay when it reaches your door.</p></div>
+    <div class="mini"><div class="miniq">1-year warranty</div><p>Every unit genuine and fully covered.</p></div>
+    <div class="mini"><div class="miniq">Nationwide delivery</div><p>Lagos, Abuja, Port Harcourt and beyond.</p></div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="sec alt">
+  <div class="sec-inner">
+    <div class="sec-eyebrow">Shop by category</div>
+    <h2 class="sec-title">Everything your home is missing</h2>
+    <div class="catgrid">
+      <div class="cat"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-1 5H8z"/><rect x="5" y="8" width="14" height="12" rx="2"/><circle cx="12" cy="14" r="3"/></svg><span>Air Fryers</span></div>
+      <div class="cat"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1 8H9z"/><path d="M9 11h6v5a3 3 0 0 1-6 0z"/><path d="M10 21h4"/></svg><span>Blenders</span></div>
+      <div class="cat"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="6"/><circle cx="12" cy="10" r="1.3"/><path d="M12 16v5M9 21h6"/></svg><span>Fans</span></div>
+      <div class="cat"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h12l-1 9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M17 11l3-2M7 9l2-3h4"/></svg><span>Kettles</span></div>
+      <div class="cat"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="1.5"/><rect x="5.5" y="8.5" width="8" height="7"/><path d="M17 9v6"/></svg><span>Microwaves</span></div>
+      <div class="cat"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Power</span></div>
+    </div>
+    <div style="text-align:center;margin-top:26px"><a href="#quiz" class="cta-ghost">Find your match</a></div>
+  </div>
+</section>
+
+<!-- Banner -->
+<div class="banner"><span>Your home is one quiz away from an upgrade. <a href="#quiz">Start now</a></span></div>
+
+<!-- FAQ -->
+<section class="sec">
+  <div class="sec-eyebrow">FAQ</div>
+  <h2 class="sec-title">Quick answers</h2>
+  <div class="faq">
+    <div class="qa"><b>Do you deliver nationwide?</b><span>Yes, across Nigeria, with pay on delivery available.</span></div>
+    <div class="qa"><b>Is there a warranty?</b><span>Every Oraimo appliance comes with a 1-year genuine warranty.</span></div>
+    <div class="qa"><b>How do I pay?</b><span>Pay on delivery, bank transfer, or card. Your advisor will guide you.</span></div>
+    <div class="qa"><b>How soon will I hear back?</b><span>An advisor reaches you on WhatsApp shortly after you finish.</span></div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<div class="finalcta">
+  <h2>Ready to upgrade your home?</h2>
+  <a href="#quiz" class="cta-solid">Start the quiz</a>
 </div>
 
 <footer>oraimo &middot; Smart home, smarter prices</footer>
