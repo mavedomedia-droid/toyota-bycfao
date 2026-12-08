@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager (replace GTM-XXXXXXX with your container ID) -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>oraimo | Find your appliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --green:#00A651; --green-dark:#008C45; --green-soft:rgba(0,166,81,0.08);
+    --ink:#111414; --muted:#5f6560; --faint:#8c918d;
+    --bg:#ffffff; --panel:#f4f7f5; --line:#e6e9e7; --shadow:0 6px 24px rgba(0,0,0,0.07);
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:58px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);z-index:50}
+  .logo img{height:22px;display:block}
+  .logo .wm{font-size:22px;font-weight:800;color:var(--green);letter-spacing:-.5px}
+  .nav-tag{font-size:12px;color:var(--muted);font-weight:500}
+
+  .hero{max-width:760px;margin:0 auto;padding:44px 20px 64px;text-align:center}
+  .proof{display:flex;justify-content:center;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-bottom:22px}
+  .proof .pt{font-size:12.5px;font-weight:600;color:var(--ink)}
+  .proof .sep{width:1px;height:12px;background:var(--line)}
+  @media(max-width:520px){.proof .sep{display:none}}
+  h1{font-size:clamp(26px,5.5vw,40px);font-weight:800;line-height:1.12;letter-spacing:-.5px;margin-bottom:12px}
+  h1 .hl{color:var(--green)}
+  .hero-sub{font-size:15.5px;color:var(--muted);max-width:460px;margin:0 auto 26px}
+
+  .card{background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px 18px;max-width:520px;margin:0 auto;text-align:left}
+  .progress{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:18px}
+  .progress-fill{height:100%;width:25%;background:var(--green);border-radius:2px;transition:width .35s ease}
+  .step{display:none}
+  .step.active{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+  .step-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--green);margin-bottom:6px}
+  .q{font-size:19px;font-weight:700;line-height:1.3;margin-bottom:4px}
+  .hint{font-size:13px;color:var(--muted);margin-bottom:16px}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media(max-width:420px){.grid{grid-template-columns:repeat(2,1fr)}}
+  .tile{border:1.5px solid var(--line);border-radius:14px;padding:14px 8px;text-align:center;cursor:pointer;background:var(--bg);transition:all .15s}
+  .tile svg{width:30px;height:30px;stroke:var(--ink);fill:none;stroke-width:1.6;margin-bottom:7px}
+  .tile span{display:block;font-size:12px;font-weight:600;line-height:1.2}
+  .tile:hover{border-color:var(--green)}
+  .tile.sel{border-color:var(--green);background:var(--green-soft)}
+  .tile.sel svg{stroke:var(--green)}
+
+  .opts{display:flex;flex-direction:column;gap:9px}
+  .opt{border:1.5px solid var(--line);border-radius:12px;padding:13px 15px;cursor:pointer;background:var(--bg);font-size:15px;font-weight:600;color:var(--ink);text-align:left;transition:all .15s}
+  .opt:hover{border-color:var(--green)}
+  .opt.sel{border-color:var(--green);background:var(--green-soft)}
+
+  .btn{width:100%;padding:14px;background:var(--green);color:#fff;border:none;border-radius:12px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;margin-top:16px;transition:background .2s}
+  .btn:hover{background:var(--green-dark)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .back{display:inline-block;margin-top:12px;font-size:13px;color:var(--muted);background:none;border:none;cursor:pointer;font-family:inherit}
+  .back:hover{color:var(--ink)}
+
+  .field{margin-bottom:13px}
+  .field label{display:block;font-size:12px;font-weight:600;margin-bottom:5px}
+  .field input{width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;font-size:16px;color:var(--ink);outline:none;transition:border-color .2s}
+  .field input:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+  .field input.err{border-color:#e4572e}
+  .ferr{font-size:12px;color:#e4572e;margin-top:4px;display:none}
+  .ferr.show{display:block}
+  .summary{background:var(--panel);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:13px}
+  .summary b{color:var(--ink)}
+
+  .done{text-align:center;padding:6px 2px}
+  .pimg{width:120px;height:120px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;background:var(--panel);border-radius:14px;overflow:hidden}
+  .pimg svg{width:60px;height:60px;stroke:var(--green);fill:none;stroke-width:1.5}
+  .done .cap{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--green);margin-bottom:10px}
+  .done h3{font-size:21px;font-weight:800;margin-bottom:10px}
+  footer{text-align:center;padding:26px 20px;border-top:1px solid var(--line);font-size:12px;color:var(--faint)}
+
+  /* expressive upgrade */
+  .hero{max-width:none;text-align:center;padding:52px 20px 72px;background:linear-gradient(160deg,#1f2d27 0%,#141d19 100%);color:#eef2f0}
+  .hero h1{color:#ffffff;max-width:640px;margin-left:auto;margin-right:auto}
+  .hero .hero-sub{color:#b7c3bd}
+  .hero .proof .pt{color:#eef2f0}
+  .hero .proof .sep{background:rgba(255,255,255,0.2)}
+  #quiz{scroll-margin-top:72px}
+  .hero .card{color:var(--ink)}
+
+  .trustbar{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 32px;padding:16px 20px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink)}
+  .sec{max-width:900px;margin:0 auto;padding:56px 20px}
+  .sec.alt{background:var(--panel);max-width:none}
+  .sec.alt .sec-inner{max-width:900px;margin:0 auto}
+  .sec-eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--green);margin-bottom:8px;text-align:center}
+  .sec-title{font-size:22px;font-weight:800;text-align:center;margin-bottom:28px;letter-spacing:-.3px}
+  .cardgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:640px){.cardgrid{grid-template-columns:1fr}}
+  .mini{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px 18px}
+  .mini .miniq{font-weight:700;margin-bottom:5px}
+  .mini p{font-size:13.5px;color:var(--muted)}
+  .catgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:520px){.catgrid{grid-template-columns:repeat(2,1fr)}}
+  .cat{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px 10px;text-align:center}
+  .cat svg{width:34px;height:34px;stroke:var(--green);fill:none;stroke-width:1.5;margin-bottom:8px}
+  .cat span{display:block;font-size:13px;font-weight:600}
+  .cta-ghost{display:inline-block;border:1.5px solid var(--green);color:var(--green);padding:11px 22px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none}
+  .cta-ghost:hover{background:var(--green-soft)}
+  .banner{background:var(--ink);color:#fff;text-align:center;padding:16px 20px;font-size:14px;font-weight:600}
+  .banner a{color:#5fe0a0;text-decoration:underline}
+  .faq{max-width:760px;margin:0 auto}
+  .faq .qa{border-bottom:1px solid var(--line);padding:14px 0}
+  .faq .qa b{display:block;font-size:14.5px;margin-bottom:3px}
+  .faq .qa span{font-size:13.5px;color:var(--muted)}
+  .finalcta{text-align:center;padding:60px 20px;background:linear-gradient(160deg,#1f2d27 0%,#141d19 100%);color:#fff}
+  .finalcta h2{font-size:24px;font-weight:800;margin-bottom:18px}
+  .cta-solid{display:inline-block;background:var(--green);color:#fff;padding:14px 28px;border-radius:12px;font-weight:700;text-decoration:none}
+  .cta-solid:hover{background:var(--green-dark)}
+  .tysteps{background:var(--panel);border-radius:12px;padding:14px 16px;text-align:left;margin-top:14px}
+  .tysteps-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:8px}
+  .tystep{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--ink);margin-bottom:7px}
+  .tystep:last-child{margin-bottom:0}
+  .tydot{width:5px;height:5px;border-radius:50%;background:var(--green);margin-top:7px;flex-shrink:0}
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<nav>
+  <div class="logo">
+    <img src="oraimo_logo.png" alt="oraimo" onerror="if(this.src.indexOf('oraimo_logo.png')>-1){this.src='oraimo_logo.svg'}else{this.style.display='none';document.getElementById('wm').style.display='inline'}">
+    <span class="wm" id="wm" style="display:none">oraimo</span>
+  </div>
+  <span class="nav-tag">Order in 60 seconds</span>
+</nav>
+
+<div class="hero">
+  <div class="proof">
+    <span class="pt">Africa's No.1 smart brand</span>
+    <span class="sep"></span>
+    <span class="pt">Pay on delivery</span>
+    <span class="sep"></span>
+    <span class="pt">1-year genuine warranty</span>
+  </div>
+  <h1>Which appliance are <span class="hl">you shopping for?</span></h1>
+  <p class="hero-sub">Pick it, tell us where you are, and our team brings your Oraimo home.</p>
+
+  <div class="card" id="quiz">
+    <div class="progress"><div class="progress-fill" id="pf"></div></div>
+
+    <div class="step active" id="s1">
+      <div class="step-label">Step 1 of 4</div>
+      <div class="q">What are you shopping for?</div>
+      <div class="hint">Pick one to start.</div>
+      <div class="grid" id="prodGrid"></div>
+    </div>
+
+    <div class="step" id="s2">
+      <div class="step-label">Step 2 of 4</div>
+      <div class="q" id="sizeQ">Which fit suits your home?</div>
+      <div class="hint">You can change this with our advisor later.</div>
+      <div class="opts" id="sizeOpts"></div>
+      <button class="back" onclick="goto('s1')">Back</button>
+    </div>
+
+    <div class="step" id="s3">
+      <div class="step-label">Step 3 of 4</div>
+      <div class="q">Where do we deliver to?</div>
+      <div class="hint">We deliver nationwide.</div>
+      <div class="opts" id="locOpts"></div>
+      <button class="back" onclick="goto('s2')">Back</button>
+    </div>
+
+    <div class="step" id="s4">
+      <div class="step-label">Last step</div>
+      <div class="q">Who do we bring it to?</div>
+      <div class="pimg" id="oImgBox"></div>
+      <div class="summary" id="sum"></div>
+      <div class="field"><label>Full name</label><input id="c-name" placeholder="Your name" oninput="clearErr(this)"><div class="ferr" id="e-name">Please enter your name</div></div>
+      <div class="field"><label>Phone / WhatsApp</label><input id="c-phone" type="tel" inputmode="tel" placeholder="0801 234 5678" oninput="clearErr(this)"><div class="ferr" id="e-phone">Enter a valid phone number</div></div>
+      <div class="field"><label>Email</label><input id="c-email" type="email" inputmode="email" placeholder="you@email.com" oninput="clearErr(this)"><div class="ferr" id="e-email">Enter a valid email</div></div>
+      <div class="field"><label>Delivery address</label><input id="c-address" placeholder="Street, area, city" oninput="clearErr(this)"><div class="ferr" id="e-address">Please enter your address</div></div>
+      <button class="btn" id="submitBtn" onclick="submitLead()">Reserve mine</button>
+      <button class="back" onclick="goto('s3')">Back</button>
+    </div>
+
+    <div class="step" id="sDone">
+      <div class="done">
+        <div class="cap">Reserved</div>
+        <div class="pimg" id="doneImg"></div>
+        <h3 id="doneHead">Your order is reserved.</h3>
+        <div class="summary" id="doneSum" style="text-align:center"></div>
+        <a class="btn" id="waBtn" href="#" target="_blank" rel="noopener" style="display:block;text-decoration:none;text-align:center;margin-top:14px">Chat on WhatsApp to confirm</a>
+        <div class="tysteps">
+          <div class="tysteps-lbl">What happens next</div>
+          <div class="tystep"><span class="tydot"></span>We confirm your price and delivery slot on WhatsApp</div>
+          <div class="tystep"><span class="tydot"></span>Pay on delivery, anywhere nationwide</div>
+          <div class="tystep"><span class="tydot"></span>1-year genuine Oraimo warranty included</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Trust bar -->
+<div class="trustbar">
+  <span>Africa's No.1 smart brand</span>
+  <span>Pay on delivery</span>
+  <span>1-year genuine warranty</span>
+  <span>Fast nationwide delivery</span>
+</div>
+
+<!-- Why Oraimo -->
+<section class="sec">
+  <div class="sec-eyebrow">Why Oraimo</div>
+  <h2 class="sec-title">Built for the Nigerian home</h2>
+  <div class="cardgrid">
+    <div class="mini"><div class="miniq">Pay on delivery</div><p>Order now, pay when it reaches your door.</p></div>
+    <div class="mini"><div class="miniq">1-year warranty</div><p>Every unit genuine and fully covered.</p></div>
+    <div class="mini"><div class="miniq">Nationwide delivery</div><p>Lagos, Abuja, Port Harcourt and beyond.</p></div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="sec alt">
+  <div class="sec-inner">
+    <div class="sec-eyebrow">Shop by category</div>
+    <h2 class="sec-title">Pick what your home needs</h2>
+    <div class="catgrid">
+      <div class="cat"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-1 5H8z"/><rect x="5" y="8" width="14" height="12" rx="2"/><circle cx="12" cy="14" r="3"/></svg><span>Air Fryers</span></div>
+      <div class="cat"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1 8H9z"/><path d="M9 11h6v5a3 3 0 0 1-6 0z"/><path d="M10 21h4"/></svg><span>Blenders</span></div>
+      <div class="cat"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="6"/><circle cx="12" cy="10" r="1.3"/><path d="M12 16v5M9 21h6"/></svg><span>Fans</span></div>
+      <div class="cat"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h12l-1 9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M17 11l3-2M7 9l2-3h4"/></svg><span>Kettles</span></div>
+      <div class="cat"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="1.5"/><rect x="5.5" y="8.5" width="8" height="7"/><path d="M17 9v6"/></svg><span>Microwaves</span></div>
+      <div class="cat"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Power</span></div>
+    </div>
+    <div style="text-align:center;margin-top:26px"><a href="#quiz" class="cta-ghost">Start an order</a></div>
+  </div>
+</section>
+
+<!-- Banner -->
+<div class="banner"><span>Order in 60 seconds, pay on delivery. <a href="#quiz">Start now</a></span></div>
+
+<!-- FAQ -->
+<section class="sec">
+  <div class="sec-eyebrow">FAQ</div>
+  <h2 class="sec-title">Quick answers</h2>
+  <div class="faq">
+    <div class="qa"><b>Do you deliver nationwide?</b><span>Yes, across Nigeria, with pay on delivery available.</span></div>
+    <div class="qa"><b>Is there a warranty?</b><span>Every Oraimo appliance comes with a 1-year genuine warranty.</span></div>
+    <div class="qa"><b>How do I pay?</b><span>Pay on delivery, bank transfer, or card. Your advisor will guide you.</span></div>
+    <div class="qa"><b>How soon will I hear back?</b><span>An advisor reaches you on WhatsApp shortly after you finish.</span></div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<div class="finalcta">
+  <h2>Ready to bring it home?</h2>
+  <a href="#quiz" class="cta-solid">Start your order</a>
+</div>
+
+<footer>oraimo &middot; Order in 60 seconds</footer>
+
+<script>
+  window.dataLayer = window.dataLayer || [];
+  var GAS_URL = "https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec"; // replace with your endpoint
+
+  var PRODUCTS = [
+    {k:'airfryer', name:'Air Fryer', icon:'airfryer', sizes:['Compact 5L','Family 8L','Large 9L'], img:'https://cdn-img.oraimo.com/NG/product/2024/05/23/oraimo-air-fryer.png'},
+    {k:'blender', name:'Blender', icon:'blender', sizes:['1.5L Smart','5-in-1 Multi','High power 1500W'], img:'https://cdn-img.oraimo.com/KE/product/2024/10/18/OH-PB1N-1.png'},
+    {k:'kettle', name:'Electric Kettle', icon:'kettle', sizes:['1.7L Standard','2.0L Stainless'], img:'https://cdn-img.oraimo.com/GH/product/2026/05/11/OEK-261A-MAIN.png'},
+    {k:'fan', name:'Pedestal Fan', icon:'fan', sizes:['Rechargeable 14"','Standing 16"'], img:'https://cdn-img.oraimo.com/UG/product/2026/03/13/oraimo-Pedestal-Fan-AirCruze-OPF-503A-mainimage.png'},
+    {k:'microwave', name:'Microwave', icon:'microwave', sizes:['20L Solo','25L Grill'], img:'https://cdn-img.oraimo.com/CI/product/2025/10/16/oraimo-Microwave-Oven-InfiWave-Lite-OMO-521A-0.png'},
+    {k:'handfan', name:'Handheld Fan', icon:'handfan', sizes:['Mini','Turbo'], img:'https://cdn-img.oraimo.com/GH/product/2025/07/11/oraimo-Handheld-Fan-TurboFan-Air-OHF-502A-0.png'}
+  ];
+  var LOCATIONS = ['Lagos (Mainland)','Lagos (Island)','Abuja','Port Harcourt','Other state'];
+
+  var ICONS = {
+    airfryer:'<path d="M7 3h10l-1 5H8z"/><rect x="5" y="8" width="14" height="12" rx="2"/><circle cx="12" cy="14" r="3"/>',
+    blender:'<path d="M8 3h8l-1 8H9z"/><path d="M9 11h6v5a3 3 0 0 1-6 0z"/><path d="M10 21h4"/>',
+    kettle:'<path d="M5 9h12l-1 9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M17 11l3-2M7 9l2-3h4"/>',
+    fan:'<circle cx="12" cy="10" r="6"/><circle cx="12" cy="10" r="1.3"/><path d="M12 16v5M9 21h6"/>',
+    microwave:'<rect x="3" y="6" width="18" height="12" rx="1.5"/><rect x="5.5" y="8.5" width="8" height="7"/><path d="M17 9v6"/>',
+    handfan:'<circle cx="12" cy="8" r="5"/><circle cx="12" cy="8" r="1"/><path d="M12 13v8M10 21h4"/>'
+  };
+
+  var state={product:null,size:null,loc:null};
+  var current='s1';
+  function svg(n){ return '<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">'+ICONS[n]+'</svg>'; }
+  function setProgress(p){ document.getElementById('pf').style.width=p+'%'; }
+  function goto(id){ document.getElementById(current).classList.remove('active'); document.getElementById(id).classList.add('active'); current=id; var m={s1:25,s2:50,s3:75,s4:90,sDone:100}; setProgress(m[id]||25); document.querySelector('.card').scrollIntoView({behavior:'smooth',block:'start'}); }
+  function step(n){ dataLayer.push({event:'oraimo_order_step', step:n}); }
+
+  function renderProducts(){
+    var g=document.getElementById('prodGrid'); g.innerHTML='';
+    PRODUCTS.forEach(function(p){
+      var d=document.createElement('div'); d.className='tile'; d.innerHTML='<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">'+ICONS[p.icon]+'</svg><span>'+p.name+'</span>';
+      d.onclick=function(){ state.product=p; buildSizes(); goto('s2'); step('size'); };
+      g.appendChild(d);
+    });
+    dataLayer.push({event:'oraimo_order_start'});
+  }
+  function buildSizes(){
+    document.getElementById('sizeQ').textContent='Which '+state.product.name+' fits your home?';
+    var box=document.getElementById('sizeOpts'); box.innerHTML='';
+    state.product.sizes.forEach(function(s){
+      var b=document.createElement('button'); b.className='opt'; b.textContent=s;
+      b.onclick=function(){ state.size=s; buildLoc(); goto('s3'); step('location'); };
+      box.appendChild(b);
+    });
+  }
+  function buildLoc(){
+    var box=document.getElementById('locOpts'); box.innerHTML='';
+    LOCATIONS.forEach(function(l){
+      var b=document.createElement('button'); b.className='opt'; b.textContent=l;
+      b.onclick=function(){ state.loc=l; fillSummary(); goto('s4'); step('contact'); };
+      box.appendChild(b);
+    });
+  }
+  function fillSummary(){
+    var obox=document.getElementById('oImgBox'); obox.innerHTML=svg(state.product.icon);
+    if(state.product.img){ var oim=new Image(); oim.onload=function(){ obox.innerHTML=''; oim.style.maxWidth='100%'; oim.style.maxHeight='100%'; oim.style.objectFit='contain'; obox.appendChild(oim); }; oim.src=state.product.img; }
+    document.getElementById('sum').innerHTML='<b>'+state.product.name+'</b> &middot; '+state.size+' &middot; '+state.loc;
+  }
+  function clearErr(el){ el.classList.remove('err'); var e=document.getElementById('e-'+el.id.split('-')[1]); if(e)e.classList.remove('show'); }
+
+  function submitLead(){
+    var name=document.getElementById('c-name').value.trim();
+    var phone=document.getElementById('c-phone').value.trim();
+    var email=document.getElementById('c-email').value.trim();
+    var address=document.getElementById('c-address').value.trim();
+    var ok=true;
+    if(!name){ document.getElementById('c-name').classList.add('err'); document.getElementById('e-name').classList.add('show'); ok=false; }
+    if(phone.replace(/\D/g,'').length<7){ document.getElementById('c-phone').classList.add('err'); document.getElementById('e-phone').classList.add('show'); ok=false; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ document.getElementById('c-email').classList.add('err'); document.getElementById('e-email').classList.add('show'); ok=false; }
+    if(!address){ document.getElementById('c-address').classList.add('err'); document.getElementById('e-address').classList.add('show'); ok=false; }
+    if(!ok) return;
+    var payload={type:'oraimo_order', name:name, phone:phone, email:email, address:address, product:state.product.name, size:state.size, location:state.loc};
+    dataLayer.push({event:'oraimo_order_submit', product:state.product.name});
+    var dbox=document.getElementById('doneImg'); dbox.innerHTML=svg(state.product.icon);
+    if(state.product.img){ var dim=new Image(); dim.onload=function(){ dbox.innerHTML=''; dim.style.maxWidth='100%'; dim.style.maxHeight='100%'; dim.style.objectFit='contain'; dbox.appendChild(dim); }; dim.src=state.product.img; }
+    document.getElementById('doneSum').innerHTML='<b>'+state.product.name+'</b> &middot; '+state.size+' &middot; '+state.loc;
+    var msg='Hi Oraimo, I just reserved the '+state.product.name+' ('+state.size+') for delivery to '+state.loc+'. Name: '+name+'. Address: '+address+'.';
+    document.getElementById('waBtn').href='https://wa.me/234XXXXXXXXXX?text='+encodeURIComponent(msg);
+    document.getElementById('doneHead').textContent='Your '+state.product.name+' is reserved.';
+    goto('sDone');
+    if(GAS_URL.indexOf('YOUR_SCRIPT_ID')===-1){ fetch(GAS_URL,{method:'POST',body:JSON.stringify(payload),headers:{'Content-Type':'text/plain'}}).then(function(r){return r.ok?r.json():Promise.reject();}).catch(function(e){console.log('order post failed',e);}); }
+  }
+
+  renderProducts();
+</script>
+</body>
+</html>
