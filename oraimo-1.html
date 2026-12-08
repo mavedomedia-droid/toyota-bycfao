@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager (replace GTM-XXXXXXX with your container ID) -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>oraimo | What is your home missing?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --green:#00A651; --green-dark:#008C45; --green-soft:rgba(0,166,81,0.08);
+    --ink:#111414; --muted:#5f6560; --faint:#8c918d;
+    --bg:#ffffff; --panel:#f4f7f5; --line:#e6e9e7;
+    --shadow:0 6px 24px rgba(0,0,0,0.07);
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+  nav{display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:58px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);z-index:50}
+  .logo img{height:22px;display:block}
+  .logo .wm{font-size:22px;font-weight:800;color:var(--green);letter-spacing:-.5px}
+  .nav-tag{font-size:12px;color:var(--muted);font-weight:500}
+
+  .hero{max-width:760px;margin:0 auto;padding:44px 20px 64px;text-align:center}
+  .proof{display:flex;justify-content:center;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-bottom:22px}
+  .proof .pt{font-size:12.5px;font-weight:600;color:var(--ink)}
+  .proof .sep{width:1px;height:12px;background:var(--line)}
+  @media(max-width:520px){.proof .sep{display:none}}
+  h1{font-size:clamp(26px,5.5vw,40px);font-weight:800;line-height:1.12;letter-spacing:-.5px;margin-bottom:12px}
+  h1 .hl{color:var(--green)}
+  .hero-sub{font-size:15.5px;color:var(--muted);max-width:460px;margin:0 auto 26px}
+
+  .card{background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px 18px;max-width:520px;margin:0 auto;text-align:left}
+  .progress{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:18px}
+  .progress-fill{height:100%;width:20%;background:var(--green);border-radius:2px;transition:width .35s ease}
+  .step{display:none}
+  .step.active{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+  .step-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--green);margin-bottom:6px}
+  .q{font-size:19px;font-weight:700;line-height:1.3;margin-bottom:4px}
+  .hint{font-size:13px;color:var(--muted);margin-bottom:16px}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media(max-width:420px){.grid{grid-template-columns:repeat(2,1fr)}}
+  .tile{border:1.5px solid var(--line);border-radius:14px;padding:14px 8px;text-align:center;cursor:pointer;background:var(--bg);transition:all .15s;user-select:none}
+  .tile svg{width:30px;height:30px;stroke:var(--ink);fill:none;stroke-width:1.6;margin-bottom:7px}
+  .tile span{display:block;font-size:12px;font-weight:600;color:var(--ink);line-height:1.2}
+  .tile:hover{border-color:var(--green)}
+  .tile.sel{border-color:var(--green);background:var(--green-soft)}
+  .tile.sel svg{stroke:var(--green)}
+
+  .opts{display:flex;flex-direction:column;gap:9px}
+  .opt{border:1.5px solid var(--line);border-radius:12px;padding:13px 15px;cursor:pointer;background:var(--bg);font-size:15px;font-weight:600;color:var(--ink);text-align:left;transition:all .15s}
+  .opt:hover{border-color:var(--green)}
+  .opt.sel{border-color:var(--green);background:var(--green-soft)}
+
+  .btn{width:100%;padding:14px;background:var(--green);color:#fff;border:none;border-radius:12px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;margin-top:16px;transition:background .2s}
+  .btn:hover{background:var(--green-dark)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .back{display:inline-block;margin-top:12px;font-size:13px;color:var(--muted);background:none;border:none;cursor:pointer;font-family:inherit}
+  .back:hover{color:var(--ink)}
+
+  .field{margin-bottom:13px}
+  .field label{display:block;font-size:12px;font-weight:600;margin-bottom:5px}
+  .field input{width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;font-size:16px;color:var(--ink);outline:none;transition:border-color .2s}
+  .field input:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+  .field input.err{border-color:#e4572e}
+  .ferr{font-size:12px;color:#e4572e;margin-top:4px;display:none}
+  .ferr.show{display:block}
+
+  /* reveal */
+  .reveal{text-align:center;padding:6px 2px}
+  .pimg{width:132px;height:132px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;background:var(--panel);border-radius:14px;overflow:hidden}
+  .pimg svg{width:66px;height:66px;stroke:var(--green);fill:none;stroke-width:1.5}
+  .reveal .cap{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--green);margin-bottom:10px}
+  .reveal h3{font-size:21px;font-weight:800;margin-bottom:14px;line-height:1.25}
+  .priceline{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .priceline:last-of-type{border-bottom:none}
+  .priceline .lbl{color:var(--muted)}
+  .priceline .val{font-weight:700}
+  .offerbox{background:var(--green-soft);border:1px solid var(--green);border-radius:14px;padding:16px;margin:16px 0}
+  .offerbox .ol{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--green-dark);margin-bottom:4px}
+  .offerbox .op{font-size:30px;font-weight:800;color:var(--ink)}
+  .offerbox .os{font-size:13px;color:var(--muted);margin-top:4px}
+
+  footer{text-align:center;padding:26px 20px;border-top:1px solid var(--line);font-size:12px;color:var(--faint);margin-top:30px}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<nav>
+  <div class="logo">
+    <img src="oraimo_logo.png" alt="oraimo" onerror="if(this.src.indexOf('oraimo_logo.png')>-1){this.src='oraimo_logo.svg'}else{this.style.display='none';document.getElementById('wm').style.display='inline'}">
+    <span class="wm" id="wm" style="display:none">oraimo</span>
+  </div>
+  <span class="nav-tag">Smart home, smarter prices</span>
+</nav>
+
+<div class="hero">
+  <div class="proof">
+    <span class="pt">Africa's No.1 smart brand</span>
+    <span class="sep"></span>
+    <span class="pt">Millions of homes</span>
+    <span class="sep"></span>
+    <span class="pt">1-year genuine warranty</span>
+  </div>
+  <h1>Which of these are already in <span class="hl">your home?</span></h1>
+  <p class="hero-sub">Tick what you have. We will show you what your home is missing, and what it should really be costing you.</p>
+
+  <div class="card">
+    <div class="progress"><div class="progress-fill" id="pf"></div></div>
+
+    <!-- STEP 1: have-grid -->
+    <div class="step active" id="s1">
+      <div class="step-label">Step 1 of 5</div>
+      <div class="q">What is already in your home?</div>
+      <div class="hint">Tap everything you own. Skip what you do not.</div>
+      <div class="grid" id="haveGrid"></div>
+      <button class="btn" onclick="fromHave()">Continue</button>
+    </div>
+
+    <!-- STEP 2: pick opportunity -->
+    <div class="step" id="s2">
+      <div class="step-label">Step 2 of 5</div>
+      <div class="q">Which one would you grab first?</div>
+      <div class="hint">These are the Oraimo upgrades your home does not have yet.</div>
+      <div class="opts" id="oppOpts"></div>
+      <button class="back" onclick="goto('s1')">Back</button>
+    </div>
+
+    <!-- STEP 3: price guess -->
+    <div class="step" id="s3">
+      <div class="step-label">Step 3 of 5</div>
+      <div class="q" id="guessQ">How much do you think it typically costs?</div>
+      <div class="hint">No pressure. Just your honest guess.</div>
+      <div class="opts" id="guessOpts"></div>
+      <button class="back" onclick="goto('s2')">Back</button>
+    </div>
+
+    <!-- STEP 4: reveal + offer -->
+    <div class="step" id="s4">
+      <div class="reveal">
+        <div class="cap">Your result</div>
+        <div class="pimg" id="rImgBox"></div>
+        <h3 id="revealHead"></h3>
+        <div class="priceline"><span class="lbl">You guessed</span><span class="val" id="rGuess"></span></div>
+        <div class="priceline"><span class="lbl">Oraimo price</span><span class="val" id="rPrice"></span></div>
+        <div class="offerbox">
+          <div class="ol">Your unlocked offer</div>
+          <div class="op" id="rOffer"></div>
+          <div class="os" id="rNote"></div>
+        </div>
+      </div>
+      <button class="btn" onclick="goto('s5');step('claim')">Claim this offer</button>
+      <button class="back" onclick="goto('s3')">Back</button>
+    </div>
+
+    <!-- STEP 5: capture -->
+    <div class="step" id="s5">
+      <div class="step-label">Last step</div>
+      <div class="q">Where should we send it?</div>
+      <div class="hint">We will confirm your offer on WhatsApp.</div>
+      <div class="field"><label>Full name</label><input id="c-name" placeholder="Your name" oninput="clearErr(this)"><div class="ferr" id="e-name">Please enter your name</div></div>
+      <div class="field"><label>Phone / WhatsApp</label><input id="c-phone" type="tel" inputmode="tel" placeholder="0801 234 5678" oninput="clearErr(this)"><div class="ferr" id="e-phone">Enter a valid phone number</div></div>
+      <div class="field"><label>Email</label><input id="c-email" type="email" inputmode="email" placeholder="you@email.com" oninput="clearErr(this)"><div class="ferr" id="e-email">Enter a valid email</div></div>
+      <div class="field"><label>Delivery address</label><input id="c-address" placeholder="Street, area, city" oninput="clearErr(this)"><div class="ferr" id="e-address">Please enter your address</div></div>
+      <button class="btn" id="submitBtn" onclick="submitLead()">Lock in my offer</button>
+      <button class="back" onclick="goto('s4')">Back</button>
+    </div>
+
+    <!-- DONE -->
+    <div class="step" id="sDone">
+      <div class="reveal">
+        <div class="cap">Confirmed</div>
+        <div class="pimg" id="doneImg"></div>
+        <h3 id="doneHead">Your offer is locked in.</h3>
+        <div class="offerbox" style="margin:4px 0 16px">
+          <div class="ol">Your locked price</div>
+          <div class="op" id="doneOffer"></div>
+          <div class="os" id="doneItem"></div>
+        </div>
+        <a class="btn" id="waBtn" href="#" target="_blank" rel="noopener" style="display:block;text-decoration:none;text-align:center;margin-top:0">Chat on WhatsApp to confirm</a>
+        <p class="hint" style="text-align:center;margin-top:12px">An Oraimo advisor will also reach you shortly. Offer valid while stock lasts.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>oraimo &middot; Smart home, smarter prices</footer>
+
+<script>
+  window.dataLayer = window.dataLayer || [];
+  var GAS_URL = "https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec"; // replace with your endpoint
+
+  // Oraimo items (real NG prices, Dec 2026) + decoys Oraimo does not sell
+  var ITEMS = [
+    {k:'airfryer', name:'Air Fryer', oraimo:true, price:104900, list:125100, icon:'airfryer', img:'https://cdn-img.oraimo.com/NG/product/2024/05/23/oraimo-air-fryer.png'},
+    {k:'blender', name:'Blender', oraimo:true, price:64900, list:72110, icon:'blender', img:'https://cdn-img.oraimo.com/KE/product/2024/10/18/OH-PB1N-1.png'},
+    {k:'kettle', name:'Electric Kettle', oraimo:true, price:38598, list:75480, icon:'kettle', img:'https://cdn-img.oraimo.com/GH/product/2026/05/11/OEK-261A-MAIN.png'},
+    {k:'fan', name:'Pedestal Fan', oraimo:true, price:129900, list:144400, icon:'fan', img:'https://cdn-img.oraimo.com/UG/product/2026/03/13/oraimo-Pedestal-Fan-AirCruze-OPF-503A-mainimage.png'},
+    {k:'microwave', name:'Microwave', oraimo:true, price:152900, list:169890, icon:'microwave', img:'https://cdn-img.oraimo.com/CI/product/2025/10/16/oraimo-Microwave-Oven-InfiWave-Lite-OMO-521A-0.png'},
+    {k:'handfan', name:'Handheld Fan', oraimo:true, price:21900, list:24400, icon:'handfan', img:'https://cdn-img.oraimo.com/GH/product/2025/07/11/oraimo-Handheld-Fan-TurboFan-Air-OHF-502A-0.png'},
+    {k:'tv', name:'Smart TV', oraimo:false, icon:'tv'},
+    {k:'dishwasher', name:'Dishwasher', oraimo:false, icon:'dishwasher'},
+    {k:'washer', name:'Washing Machine', oraimo:false, icon:'washer'},
+    {k:'fridge', name:'Refrigerator', oraimo:false, icon:'fridge'}
+  ];
+
+  var ICONS = {
+    tv:'<rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 17v3"/>',
+    airfryer:'<path d="M7 3h10l-1 5H8z"/><rect x="5" y="8" width="14" height="12" rx="2"/><circle cx="12" cy="14" r="3"/>',
+    blender:'<path d="M8 3h8l-1 8H9z"/><path d="M9 11h6v5a3 3 0 0 1-6 0z"/><path d="M10 21h4"/>',
+    kettle:'<path d="M5 9h12l-1 9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M17 11l3-2M7 9l2-3h4"/>',
+    fan:'<circle cx="12" cy="10" r="6"/><circle cx="12" cy="10" r="1.3"/><path d="M12 16v5M9 21h6"/>',
+    microwave:'<rect x="3" y="6" width="18" height="12" rx="1.5"/><rect x="5.5" y="8.5" width="8" height="7"/><path d="M17 9v6"/>',
+    handfan:'<circle cx="12" cy="8" r="5"/><circle cx="12" cy="8" r="1"/><path d="M12 13v8M10 21h4"/>',
+    dishwasher:'<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M4 8h16M8 5.5h.01M11 5.5h.01"/>',
+    washer:'<rect x="4" y="3" width="16" height="18" rx="1.5"/><circle cx="12" cy="13" r="4.5"/><path d="M8 6h.01M11 6h.01"/>',
+    fridge:'<rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M6 10h12M9 6v2M9 13v3"/>'
+  };
+
+  var GUESS_BANDS = [
+    {label:'Under ₦30,000', val:25000},
+    {label:'₦30,000 to ₦70,000', val:50000},
+    {label:'₦70,000 to ₦120,000', val:95000},
+    {label:'₦120,000 to ₦180,000', val:150000},
+    {label:'Over ₦180,000', val:200000}
+  ];
+
+  var state = {have:{}, pick:null, guess:null, offer:null};
+  var current = 's1';
+
+  function ngn(n){ return '₦' + Math.round(n).toLocaleString('en-NG'); }
+  function svg(name){ return '<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">'+ICONS[name]+'</svg>'; }
+
+  function renderHave(){
+    var g = document.getElementById('haveGrid'); g.innerHTML='';
+    ITEMS.forEach(function(it){
+      var d=document.createElement('div'); d.className='tile'; d.innerHTML=svg(it.icon)+'<span>'+it.name+'</span>';
+      d.onclick=function(){ state.have[it.k]=!state.have[it.k]; d.classList.toggle('sel'); };
+      g.appendChild(d);
+    });
+    dataLayer.push({event:'oraimo_quiz_start'});
+  }
+
+  function setProgress(p){ document.getElementById('pf').style.width=p+'%'; }
+
+  function goto(id){
+    document.getElementById(current).classList.remove('active');
+    document.getElementById(id).classList.add('active');
+    current=id;
+    var map={s1:20,s2:40,s3:60,s4:80,s5:90,sDone:100};
+    setProgress(map[id]||20);
+    document.querySelector('.card').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function step(name){ dataLayer.push({event:'oraimo_step', step:name}); }
+
+  function fromHave(){
+    // opportunity = Oraimo items NOT owned
+    var opp = ITEMS.filter(function(it){ return it.oraimo && !state.have[it.k]; });
+    if(opp.length===0){ opp = ITEMS.filter(function(it){ return it.oraimo; }); } // owns all: show full range
+    var box=document.getElementById('oppOpts'); box.innerHTML='';
+    opp.forEach(function(it){
+      var b=document.createElement('button'); b.className='opt'; b.textContent=it.name;
+      b.onclick=function(){ state.pick=it; document.querySelectorAll('#oppOpts .opt').forEach(function(x){x.classList.remove('sel')}); b.classList.add('sel'); setTimeout(function(){buildGuess();goto('s3');step('price_guess')},150); };
+      box.appendChild(b);
+    });
+    goto('s2'); step('pick_item');
+  }
+
+  function buildGuess(){
+    document.getElementById('guessQ').textContent='How much do you think the '+state.pick.name+' typically costs?';
+    var box=document.getElementById('guessOpts'); box.innerHTML='';
+    GUESS_BANDS.forEach(function(bd){
+      var b=document.createElement('button'); b.className='opt'; b.textContent=bd.label;
+      b.onclick=function(){ state.guess=bd.val; computeOffer(); goto('s4'); };
+      box.appendChild(b);
+    });
+  }
+
+  function computeOffer(){
+    var it=state.pick, guess=state.guess, price=it.price, cap=0.20, floor=price*(1-cap);
+    var applied, offer, note;
+    if(guess>=price){
+      applied=cap; offer=floor;
+      note='Cheaper than you thought, and '+Math.round(cap*100)+'% off on top.';
+    } else {
+      var needed=(price-guess)/price;
+      applied=Math.min(cap, Math.max(0,needed));
+      offer=price*(1-applied);
+      if(offer>guess){ note='The closest we can get to your number, '+ngn(price-offer)+' off.'; }
+      else { note='We pulled it right down to meet your number.'; }
+    }
+    state.offer={applied:applied, offer:offer};
+    var rbox=document.getElementById('rImgBox'); rbox.innerHTML=svg(it.icon);
+    if(it.img){ var rim=new Image(); rim.onload=function(){ rbox.innerHTML=''; rim.style.maxWidth='100%'; rim.style.maxHeight='100%'; rim.style.objectFit='contain'; rbox.appendChild(rim); }; rim.src=it.img; }
+    document.getElementById('revealHead').textContent='Your offer on the Oraimo '+it.name;
+    document.getElementById('rGuess').textContent=ngn(guess);
+    document.getElementById('rPrice').textContent=ngn(price);
+    document.getElementById('rOffer').textContent=ngn(offer);
+    document.getElementById('rNote').textContent=note;
+    dataLayer.push({event:'oraimo_offer', item:it.name, guess:guess, price:price, offer:Math.round(offer), discount:Math.round(applied*100)});
+  }
+
+  function clearErr(el){ el.classList.remove('err'); var e=document.getElementById('e-'+el.id.split('-')[1]); if(e)e.classList.remove('show'); }
+
+  function submitLead(){
+    var name=document.getElementById('c-name').value.trim();
+    var phone=document.getElementById('c-phone').value.trim();
+    var email=document.getElementById('c-email').value.trim();
+    var address=document.getElementById('c-address').value.trim();
+    var ok=true;
+    if(!name){ document.getElementById('c-name').classList.add('err'); document.getElementById('e-name').classList.add('show'); ok=false; }
+    if(phone.replace(/\D/g,'').length<7){ document.getElementById('c-phone').classList.add('err'); document.getElementById('e-phone').classList.add('show'); ok=false; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ document.getElementById('c-email').classList.add('err'); document.getElementById('e-email').classList.add('show'); ok=false; }
+    if(!address){ document.getElementById('c-address').classList.add('err'); document.getElementById('e-address').classList.add('show'); ok=false; }
+    if(!ok) return;
+    var payload={ type:'oraimo_offer', name:name, phone:phone, email:email, address:address, item:state.pick.name,
+      guess:state.guess, oraimoPrice:state.pick.price, offerPrice:Math.round(state.offer.offer),
+      discountPct:Math.round(state.offer.applied*100) };
+    dataLayer.push({event:'oraimo_submit', item:state.pick.name});
+    document.getElementById('doneOffer').textContent=ngn(state.offer.offer);
+    document.getElementById('doneItem').textContent='on the Oraimo '+state.pick.name;
+    var dbox=document.getElementById('doneImg'); dbox.innerHTML=svg(state.pick.icon);
+    if(state.pick.img){ var dim=new Image(); dim.onload=function(){ dbox.innerHTML=''; dim.style.maxWidth='100%'; dim.style.maxHeight='100%'; dim.style.objectFit='contain'; dbox.appendChild(dim); }; dim.src=state.pick.img; }
+    var msg='Hi Oraimo, I just locked in my offer on the '+state.pick.name+' at '+ngn(state.offer.offer)+'. Name: '+name+'. Delivery address: '+address+'.';
+    document.getElementById('waBtn').href='https://wa.me/234XXXXXXXXXX?text='+encodeURIComponent(msg);
+    document.getElementById('doneHead').textContent='Your '+state.pick.name+' offer is locked in.';
+    goto('sDone');
+    if(GAS_URL.indexOf('YOUR_SCRIPT_ID')===-1){ fetch(GAS_URL,{method:'POST',body:JSON.stringify(payload),headers:{'Content-Type':'text/plain'}}).then(function(r){return r.ok?r.json():Promise.reject();}).catch(function(e){console.log('lead post failed',e);}); }
+  }
+
+  renderHave();
+</script>
+</body>
+</html>
